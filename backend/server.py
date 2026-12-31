@@ -50,7 +50,7 @@ COUNTIES = [
      "incentive": "Indiana net metering + state and utility incentives available."},
     {"slug": "parke-county-in", "name": "Parke County", "state": "IN", "seat": "Rockville",
      "blurb": "Rural Parke County properties benefit massively from off-grid and hybrid systems with Kohler backup.",
-     "incentive": "Eligible for USDA REAP grants for ag and rural businesses."},
+     "incentive": "USDA REAP: grants paused as of Dec. 31, 2026; guaranteed loans continue."},
     {"slug": "fountain-county-in", "name": "Fountain County", "state": "IN", "seat": "Covington",
      "blurb": "Custom PV designs for Fountain County homes — financing options available.",
      "incentive": "Indiana net metering + locally-available rebates available."},
@@ -65,7 +65,7 @@ COUNTIES = [
      "incentive": "Indiana net metering + locally-available rebates available."},
     {"slug": "sullivan-county-in", "name": "Sullivan County", "state": "IN", "seat": "Sullivan",
      "blurb": "Sullivan County farms and homes — solar plus Kohler generators for true energy independence.",
-     "incentive": "USDA REAP grants available for ag & rural businesses."},
+     "incentive": "USDA REAP: grants paused as of Dec. 31, 2026; guaranteed loans continue."},
     {"slug": "vigo-county-in", "name": "Vigo County", "state": "IN", "seat": "Terre Haute",
      "blurb": "Terre Haute homeowners — see our work at Ivy Tech and trust our 32-year track record.",
      "incentive": "Indiana net metering + locally-available rebates available."},
@@ -74,7 +74,7 @@ COUNTIES = [
      "incentive": "Indiana net metering + locally-available rebates available."},
     {"slug": "warren-county-in", "name": "Warren County", "state": "IN", "seat": "Williamsport",
      "blurb": "Warren County rural properties — off-grid and hybrid systems our specialty.",
-     "incentive": "USDA REAP grants available for ag & rural businesses."},
+     "incentive": "USDA REAP: grants paused as of Dec. 31, 2026; guaranteed loans continue."},
     # Illinois
     {"slug": "edgar-county-il", "name": "Edgar County", "state": "IL", "seat": "Paris",
      "blurb": "Edgar County, IL — Illinois Shines SREC program makes solar a smart investment.",
@@ -125,6 +125,8 @@ FAQS = [
      "a": "Yes — we are authorized Kohler generator installers. Kohler has a proven track record for emergency power that's ready when you need it."},
     {"q": "Do you offer free estimates?",
      "a": "Yes, every solar and generator quote is free. Use our online calculator for a fast estimate, then book a free site visit."},
+    {"q": "Can homeowners still get the 30% federal solar tax credit?",
+     "a": "No. The IRS says the Residential Clean Energy Credit is not available for property placed in service after December 31, 2025. Business-side credits are a separate rule. Accutek Solar does not give tax advice."},
 ]
 
 COMPANY = {
@@ -142,7 +144,7 @@ COMPANY = {
     "services": [
         {"slug": "residential-solar", "name": "Residential Solar PV", "desc": "Grid-tied, hybrid and off-grid systems — roof, ground or pole mount."},
         {"slug": "ground-mount", "name": "Ground-Mount Arrays", "desc": "Field, yard and ag-site arrays sized for higher output and easier service."},
-        {"slug": "commercial-solar", "name": "Commercial & Ag Solar", "desc": "Custom designs for farms, businesses and ag operations — REAP-eligible."},
+        {"slug": "commercial-solar", "name": "Commercial & Ag Solar", "desc": "Custom designs for farms, businesses and ag operations. Check current REAP status before planning around a grant."},
         {"slug": "backup-generators", "name": "Kohler Backup Generators", "desc": "Authorized Kohler installers for true energy resilience."},
         {"slug": "electrical", "name": "Electrical Install & Repair", "desc": "32 years of electrical service from a licensed team."},
         {"slug": "led-monitoring", "name": "LED & Energy Monitoring", "desc": "Lower your usage with smart lighting and live monitoring."},

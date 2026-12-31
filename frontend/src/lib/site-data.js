@@ -244,8 +244,12 @@ export const FAQS = [
     a: "We install Tier-1 solar panels backed by 25-year manufacturer power production warranties, lithium battery storage systems with 10- to 15-year manufacturer warranties, and Kohler standby generators (we are an authorized Kohler installer) with full factory warranty backing. Beyond manufacturer hardware warranties, Accutek stands behind our installation craftsmanship with direct, lifetime local service — backed by over 32 years of continuous electrical contracting in Indiana and Illinois.",
   },
   {
+    q: "Can homeowners still get the 30% federal solar tax credit?",
+    a: "No. The IRS says the Residential Clean Energy Credit equals 30% of qualified costs for property installed from 2022 through December 31, 2025, and that the credit is not available for any property placed in service after December 31, 2025. That homeowner credit is separate from business-side credits. Accutek Solar does not give tax advice — confirm your situation with a tax professional.",
+  },
+  {
     q: "Are financing and grant options available?",
-    a: "Yes. Flexible financing options are available through third-party lending partners for qualified property owners, and we assist agricultural and rural small business clients with technical documentation for USDA REAP grants. Ask our team during your consultation for current program details.",
+    a: "Financing may be available through third-party lenders for qualified property owners. As of December 31, 2026, USDA is not accepting new REAP grant applications. Guaranteed loan applications may still be submitted, and USDA has said a future grant window is expected after regulations are updated. We can help farms and rural businesses prepare technical documentation.",
   },
   {
     q: "Should I choose battery storage, a standby generator, or both?",
