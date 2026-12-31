@@ -59,6 +59,37 @@ class TestSunnyChatbotLogic:
         assert passed["was_sanitized"] is False
         assert passed["text"] == safe_reply
 
+    def test_tax_credit_does_not_catch_warranty_or_bill_credit(self):
+        warranty = match_faq("Do you have a 30-year warranty?")
+        assert warranty is None or warranty["id"] != "federal_tax_credit"
+
+        bill_credit = match_faq("Do I still get credit for extra power?")
+        assert bill_credit is None or bill_credit["id"] != "federal_tax_credit"
+
+        tax = match_faq("Can homeowners still get the 30% federal solar tax credit?")
+        assert tax is not None
+        assert tax["id"] == "federal_tax_credit"
+
+        percent = match_faq("Is the 30% credit still available?")
+        assert percent is not None
+        assert percent["id"] == "federal_tax_credit"
+
+    def test_tax_credit_links_survive_allowlist(self):
+        tax = match_faq("Can homeowners still get the 30% federal solar tax credit?")
+        filtered = filter_links(tax["suggested_links"])
+        urls = [link["url"] for link in filtered]
+        assert "/guides/solar-after-federal-tax-credit" in urls
+        assert "/quote" in urls
+
+        trailing = filter_links([
+            {"label": "After the Federal Tax Credit", "url": "/guides/solar-after-federal-tax-credit/"},
+            {"label": "Get a Free Quote", "url": "/quote/"},
+        ])
+        assert [link["url"] for link in trailing] == [
+            "/guides/solar-after-federal-tax-credit",
+            "/quote",
+        ]
+
     def test_link_allowlist(self):
         links = [
             {"label": "Quote", "url": "/quote"},
@@ -119,6 +150,28 @@ class TestSunnyChatbotEndpoints:
         data = res.json()
         assert "reply" in data
         assert data["source"] in ("faq", "pricing_fixed")
+
+    def test_chat_warranty_is_not_tax_credit(self):
+        res = client.post(
+            "/api/chat/sunny",
+            json={"message": "Do you have a 30-year warranty?"},
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data.get("faq_match") != "federal_tax_credit"
+        assert "Residential Clean Energy Credit" not in data["reply"]
+
+    def test_chat_tax_credit_includes_links(self):
+        res = client.post(
+            "/api/chat/sunny",
+            json={"message": "Can homeowners still get the 30% federal solar tax credit?"},
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["faq_match"] == "federal_tax_credit"
+        urls = [link["url"] for link in data["suggested_links"]]
+        assert "/guides/solar-after-federal-tax-credit" in urls
+        assert "/quote" in urls
 
     def test_sunny_faqs_list(self):
         res = client.get("/api/chat/sunny/faqs")

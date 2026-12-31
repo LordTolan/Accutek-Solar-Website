@@ -22,7 +22,15 @@ ALLOWED_LINKS = {
     "/blog": "Solar Energy Blog",
     "/contact": "Contact Us",
     "/about": "About Accutek Team",
+    "/guides/solar-after-federal-tax-credit": "After the Federal Tax Credit",
 }
+
+
+def _canonical_link(url: str) -> str:
+    """Treat a trailing slash as the same approved path."""
+    if url != "/" and url.endswith("/"):
+        return url[:-1]
+    return url
 
 # ---------------------------------------------------------------------------
 # Seed FAQ Data for Sunny
@@ -175,8 +183,8 @@ SUNNY_FAQS = [
     {
         "id": "federal_tax_credit",
         "keywords": [
-            "tax credit", "federal credit", "30%", "30 percent", "irs", "25d",
-            "homeowner credit", "residential credit", "still get the credit"
+            "tax credit", "federal tax credit", "federal credit", "homeowner credit",
+            "residential credit", "residential clean energy credit", "25d",
         ],
         "question": "Can homeowners still get the 30% federal solar tax credit?",
         "answer": (
@@ -184,8 +192,8 @@ SUNNY_FAQS = [
             "after December 31, 2025. Business-side credits are a separate rule. I cannot give tax advice."
         ),
         "suggested_links": [
-            {"label": "After the Federal Tax Credit", "url": "/guides/solar-after-federal-tax-credit/"},
-            {"label": "Get a Free Quote", "url": "/quote/"},
+            {"label": "After the Federal Tax Credit", "url": "/guides/solar-after-federal-tax-credit"},
+            {"label": "Get a Free Quote", "url": "/quote"},
         ],
     },
     {
@@ -254,6 +262,20 @@ def is_price_query(query: str) -> bool:
     return False
 
 
+def is_tax_credit_query(query: str) -> bool:
+    """Match homeowner federal-credit questions without treating every '30' or 'credit' as one."""
+    lower = query.lower()
+    if re.search(r"\b(25d|residential clean energy credit)\b", lower):
+        return True
+    if re.search(r"\b(tax credit|federal credit|homeowner credit|residential credit)\b", lower):
+        return True
+    if re.search(r"\birs\b", lower) and re.search(r"\b(credit|tax|solar)\b", lower):
+        return True
+    if re.search(r"30\s*%|30\s*percent", lower) and re.search(r"\b(tax|credit|federal|irs)\b", lower):
+        return True
+    return False
+
+
 def is_location_query(query: str) -> bool:
     """Detect coverage intent without assuming a place is inside our territory.
 
@@ -294,10 +316,16 @@ def match_faq(query: str) -> Optional[Dict[str, Any]]:
     if is_price_query(query):
         return SUNNY_FAQS[0]  # pricing_general
 
+    # Tax-credit intent is explicit. Bare "30" or "credit" must not win this FAQ.
+    if is_tax_credit_query(query):
+        return next(f for f in SUNNY_FAQS if f["id"] == "federal_tax_credit")
+
     best_faq = None
     best_score = 0.0
 
     for faq in SUNNY_FAQS:
+        if faq["id"] == "federal_tax_credit":
+            continue
         score = 0.0
         faq_tokens = set(_tokenize(faq["question"]))
         keyword_tokens = set()
@@ -363,7 +391,7 @@ def filter_links(links: List[Dict[str, str]]) -> List[Dict[str, str]]:
     filtered = []
     seen = set()
     for link in links:
-        url = link.get("url", "")
+        url = _canonical_link(link.get("url", ""))
         if url in ALLOWED_LINKS and url not in seen:
             seen.add(url)
             filtered.append({
@@ -433,6 +461,16 @@ async def handle_sunny_chat(req: SunnyChatRequest, client_ip: str) -> SunnyChatR
         )
 
     user_query = req.message.strip()
+
+    # Tax-credit questions should not be swallowed by a location or price match.
+    if is_tax_credit_query(user_query):
+        faq = next(f for f in SUNNY_FAQS if f["id"] == "federal_tax_credit")
+        return SunnyChatResponse(
+            reply=f"Hi! {faq['answer']}",
+            source="faq",
+            faq_match=faq["id"],
+            suggested_links=[SunnyLink(**l) for l in filter_links(faq["suggested_links"])],
+        )
 
     # Location intent wins over product matches; no inferred coverage or exclusion.
     if is_location_query(user_query):

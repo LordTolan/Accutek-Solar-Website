@@ -64,7 +64,7 @@ export default function SolarAfterTaxCreditPage() {
             { href: "/guides/winter-solar-production/", label: "Winter production" },
           ]}
         />
-        <LeadCta topic="backup-plan" />
+        <LeadCta topic="after-tax-credit" />
         <SourceList
           sources={[
             {
