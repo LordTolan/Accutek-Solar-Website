@@ -5,6 +5,15 @@ import Image from "next/image";
 import { HCP_BOOK_URL } from "@/lib/utils";
 import { ArrowRight, MapPin, Phone, ShieldCheck, Zap, LandPlot, User } from "lucide-react";
 import { CountyData } from "@/lib/counties-data";
+import { quoteHref } from "@/lib/lead-topics";
+
+const PRIORITY_COUNTIES = new Set([
+  "vermilion-county-il",
+  "vigo-county-in",
+  "vermillion-county-in",
+  "edgar-county-il",
+  "champaign-county-il",
+]);
 
 const COUNTY_IMG = "https://images.unsplash.com/photo-1621431735623-95fcba6b89ae?crop=entropy&cs=srgb&fm=jpg&q=85&w=2000";
 
@@ -148,6 +157,30 @@ export default function CountyPageClient({ initialData }: { initialData: CountyD
           </div>
         </div>
       </section>
+
+      {PRIORITY_COUNTIES.has(c.slug) ? (
+        <section className="py-16 border-t border-border bg-muted/20" data-testid="county-priority-links">
+          <div className="container mx-auto container-px max-w-6xl">
+            <h2 className="font-heading text-3xl font-extrabold">
+              More for {c.slug === "vermillion-county-in" ? "Clinton and Vermillion County" : `${c.seat} and ${c.name}`}
+            </h2>
+            <p className="mt-3 text-foreground/70 max-w-2xl">
+              Farm solar, backup power, and current incentive status for this area. These links do not change the county overview above.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/guides/farm-agricultural-solar/" className="rounded-md border border-border bg-card px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition">Farm &amp; Agricultural Solar</Link>
+              <Link href="/guides/backup-power-comparison/" className="rounded-md border border-border bg-card px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition">Backup Power Comparison</Link>
+              <Link href="/guides/solar-after-federal-tax-credit/" className="rounded-md border border-border bg-card px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition">After the Federal Tax Credit</Link>
+              <Link href="/guides/reap-status/" className="rounded-md border border-border bg-card px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition">REAP Status</Link>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href={quoteHref("farm-solar")} className="inline-flex items-center rounded-md bg-primary text-primary-foreground px-4 py-3 text-xs font-bold uppercase tracking-wider">Check My Farm for Solar</Link>
+              <Link href={quoteHref("backup-plan")} className="inline-flex items-center rounded-md border border-border px-4 py-3 text-xs font-bold uppercase tracking-wider hover:border-primary">Design My Backup Power Plan</Link>
+              <Link href={quoteHref("commercial-energy-review")} className="inline-flex items-center rounded-md border border-border px-4 py-3 text-xs font-bold uppercase tracking-wider hover:border-primary">Get My Commercial Energy Review</Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

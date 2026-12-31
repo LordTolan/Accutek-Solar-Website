@@ -108,18 +108,18 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     slug: "commercial-ag-solar",
     title: "Commercial & Ag Solar",
-    shortDesc: "Custom systems for businesses, farms, grain facilities, and shops — USDA REAP eligible.",
-    tagline: "Turn fixed operational overhead into long-term profit and tax equity.",
+    shortDesc: "Custom systems for businesses, farms, grain facilities, and shops. REAP grant status is dated on our REAP page.",
+    tagline: "Design the system around the bill, the loads, and the electrical service.",
     iconName: "Building2",
     badge: "Commercial",
     equipmentBrands: ["Sol-Ark", "Solis", "Fronius", "Schneider Electric", "Victron Energy"],
     rundown: [
       "Accutek Solar specializes in three-phase and split-phase commercial and agricultural installations across Indiana and Illinois. From grain drying operations and livestock barns to manufacturing shops, commercial solar provides dramatic operational expense reductions and strong hedge protection against escalating demand charges.",
-      "We assist agricultural producers and rural small businesses with technical documentation for the USDA REAP (Rural Energy for America Program) loan and grant opportunities, Section 179 / MACRS accelerated depreciation schedules, and Illinois Shines SREC (Solar Renewable Energy Certificate) registrations."
+      "We assist agricultural producers and rural small businesses with technical documentation for USDA REAP. As of December 31, 2026, USDA is not accepting new REAP grant applications; guaranteed loan applications may still be submitted. Businesses may also ask a tax professional about the Clean Electricity Investment Credit and depreciation. Illinois projects may also look at Illinois Shines. Accutek does not give tax advice."
     ],
     keyPoints: [
       "Three-phase 208V / 480V and 240V high-amp service integration",
-      "USDA REAP grant documentation support and energy audit coordination",
+      "USDA REAP documentation support, with grant status confirmed against the current USDA notice",
       "Illinois Shines SREC incentive monetization and REC tracking",
       "Heavy-duty utility interconnection and transformer coordination",
       "Demand charge peak-shaving and backup operational protection",

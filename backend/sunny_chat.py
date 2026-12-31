@@ -173,6 +173,22 @@ SUNNY_FAQS = [
         ],
     },
     {
+        "id": "federal_tax_credit",
+        "keywords": [
+            "tax credit", "federal credit", "30%", "30 percent", "irs", "25d",
+            "homeowner credit", "residential credit", "still get the credit"
+        ],
+        "question": "Can homeowners still get the 30% federal solar tax credit?",
+        "answer": (
+            "No. The IRS says the Residential Clean Energy Credit is not available for property placed in service "
+            "after December 31, 2025. Business-side credits are a separate rule. I cannot give tax advice."
+        ),
+        "suggested_links": [
+            {"label": "After the Federal Tax Credit", "url": "/guides/solar-after-federal-tax-credit/"},
+            {"label": "Get a Free Quote", "url": "/quote/"},
+        ],
+    },
+    {
         "id": "contact_phone",
         "keywords": ["contact", "phone", "call", "phone number", "speak to someone", "email", "address", "office", "hours"],
         "question": "How can I contact Accutek Solar?",
