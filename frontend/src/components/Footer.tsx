@@ -39,6 +39,7 @@ export default function Footer() {
             <li><Link href="/service-area" className="text-foreground/80 hover:text-primary transition">Service Area</Link></li>
             <li><Link href="/tools/calculator" className="text-foreground/80 hover:text-primary transition">Savings Calculator</Link></li>
             <li><Link href="/guides" className="text-foreground/80 hover:text-primary transition">Guides</Link></li>
+            <li><Link href="/customer-monitoring" className="text-foreground/80 hover:text-primary transition" data-testid="footer-monitoring">Customer Monitoring</Link></li>
             <li><Link href="/guides/farm-agricultural-solar" className="text-foreground/80 hover:text-primary transition">Farm Solar</Link></li>
             <li><Link href="/guides/solar-after-federal-tax-credit" className="text-foreground/80 hover:text-primary transition">After the Tax Credit</Link></li>
             <li><Link href="/guides/reap-status" className="text-foreground/80 hover:text-primary transition">REAP Status</Link></li>
