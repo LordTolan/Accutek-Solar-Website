@@ -18,6 +18,7 @@ const PRIMARY = [
 const MORE = [
   { href: "/service-area", label: "Service Area" },
   { href: "/guides", label: "Guides" },
+  { href: "/customer-monitoring", label: "Monitoring" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -159,7 +160,7 @@ export default function Header() {
         </button>
       </div>
 
-      <div className={cn("md:hidden overflow-hidden transition-[max-height] duration-300", open ? "max-h-[48rem] border-t border-border" : "max-h-0")}>
+      <div className={cn("md:hidden overflow-hidden transition-[max-height] duration-300", open ? "max-h-[52rem] border-t border-border" : "max-h-0")}>
         <div className="container mx-auto container-px py-3 flex flex-col" data-testid="mobile-menu">
           {PRIMARY.map((item) => (
             <Link
