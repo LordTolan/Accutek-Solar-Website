@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ExternalLink,
-  Mail,
-  MapPin,
-  Phone,
-  Smartphone,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { MONITORING_LINKS } from "@/lib/monitoring-links";
 
 const PAGE_PATH = "/customer-monitoring/";
 const PAGE_TITLE = "Customer Monitoring Hub";
 const PAGE_DESCRIPTION =
-  "Find SMA Sunny Portal, Sunny Boy monitoring, the Emporia app, and your Duke Energy account. Live readings stay in each provider's own app or portal, not on this site.";
+  "Find solar, battery, and generator monitoring portals, plus electric utility account sign-in for Duke Energy Indiana, AES Indiana, Ameren Illinois, and rural co-ops. Live readings stay in each provider's own app or portal.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -29,10 +21,9 @@ export const metadata: Metadata = {
 };
 
 const JUMP = [
-  { href: "#sma-sunny-portal", label: "SMA Sunny Portal" },
-  { href: "#sunny-boy", label: "Sunny Boy" },
-  { href: "#emporia", label: "Emporia" },
-  { href: "#duke-energy", label: "Duke Energy" },
+  { href: "#solar-battery", label: "Solar & battery" },
+  { href: "#generators", label: "Generators" },
+  { href: "#utility-accounts", label: "Utility accounts" },
   { href: "#need-help", label: "Need help?" },
 ];
 
@@ -82,6 +73,33 @@ function SecondaryLink({
   );
 }
 
+function BrandCard({
+  id,
+  kicker,
+  title,
+  note,
+  children,
+}: {
+  id: string;
+  kicker: string;
+  title: string;
+  note: string;
+  children: ReactNode;
+}) {
+  return (
+    <article
+      id={id}
+      className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
+      data-testid={`card-${id}`}
+    >
+      <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-2">{kicker}</p>
+      <h3 className="text-2xl font-heading font-extrabold text-foreground text-balance">{title}</h3>
+      <p className="mt-3 text-foreground/80 leading-relaxed max-w-[65ch]">{note}</p>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{children}</div>
+    </article>
+  );
+}
+
 export default function CustomerMonitoringPage() {
   return (
     <>
@@ -108,7 +126,7 @@ export default function CustomerMonitoringPage() {
       </section>
 
       <div className="container mx-auto container-px py-8 md:py-10 max-w-4xl">
-        <nav aria-label="On this page" className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+        <nav aria-label="On this page" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {JUMP.map((item) => (
             <a
               key={item.href}
@@ -121,33 +139,43 @@ export default function CustomerMonitoringPage() {
         </nav>
       </div>
 
-      <div className="container mx-auto container-px pb-28 md:pb-20 max-w-4xl space-y-8">
-        <section
-          id="sma-sunny-portal"
-          className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-8 shadow-ambient"
-          data-testid="section-sma-portal"
-        >
-          <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-3">
-            // SOLAR MONITORING
-          </p>
-          <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-foreground text-balance">
-            SMA Sunny Portal
-          </h2>
-          <p className="mt-4 text-foreground/80 leading-relaxed max-w-[65ch]">
-            SMA customers with an SMA inverter use Sunny Portal powered by
-            ennexOS to see system status, energy flows, and yield. SMA America
-            names this as the central portal for operators and installers.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div className="container mx-auto container-px pb-28 md:pb-20 max-w-4xl space-y-12">
+        <section id="solar-battery" className="scroll-mt-24 space-y-5">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-2">
+              // SOLAR AND BATTERY
+            </p>
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-foreground text-balance">
+              Solar and battery monitoring
+            </h2>
+            <p className="mt-3 text-foreground/75 leading-relaxed max-w-[65ch]">
+              Use the portal or app that matches the equipment on your system.
+              These are manufacturer tools, not an Accutek login.
+            </p>
+          </div>
+
+          <BrandCard
+            id="sma"
+            kicker="// SMA"
+            title="SMA Sunny Portal and Sunny Boy"
+            note="SMA customers with an SMA inverter, including Sunny Boy, use Sunny Portal powered by ennexOS on the web and the SMA Energy App on a phone. SMA says the Energy App uses the same Sunny Portal login."
+          >
             <ExternalCta href={MONITORING_LINKS.smaPortal} testId="link-sma-portal">
               Open Sunny Portal
             </ExternalCta>
-            <SecondaryLink href={MONITORING_LINKS.smaPortalInfo} testId="link-sma-portal-info">
-              SMA portal overview
+            <SecondaryLink href={MONITORING_LINKS.smaEnergyApp} testId="link-sma-energy-app">
+              SMA Energy App
             </SecondaryLink>
-          </div>
-          <div className="mt-6 rounded-xl border border-border bg-background/60 p-4 md:p-5">
-            <h3 className="font-heading text-lg font-bold text-foreground">How to get in</h3>
+            <SecondaryLink href={MONITORING_LINKS.smaEnergyAppIos} testId="link-sma-ios">
+              iPhone app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.smaEnergyAppAndroid} testId="link-sma-android">
+              Android app
+            </SecondaryLink>
+          </BrandCard>
+
+          <div className="rounded-xl border border-border bg-background/60 p-4 md:p-5">
+            <h3 className="font-heading text-lg font-bold text-foreground">How to get into Sunny Portal</h3>
             <ol className="mt-3 list-decimal pl-5 space-y-2 text-foreground/80 leading-relaxed">
               <li>
                 Open{" "}
@@ -167,189 +195,257 @@ export default function CustomerMonitoringPage() {
               </li>
               <li>
                 SMA America says new users register a new account on that same
-                portal. SMA&apos;s ID page says the SMA ID is the login for
-                Sunny Portal and the SMA Energy App.
+                portal. If the system is not listed after you sign in, contact
+                Accutek Solar rather than creating a second account.
               </li>
             </ol>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              Password resets and account recovery happen on SMA&apos;s site.
-              Accutek Solar does not hold or reset SMA portal passwords.
+              Older Sunny Portal Classic logins use the same credentials,
+              according to SMA. Password resets happen on SMA&apos;s site.
             </p>
           </div>
-        </section>
 
-        <section
-          id="sunny-boy"
-          className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-8 shadow-ambient"
-          data-testid="section-sunny-boy"
-        >
-          <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-3">
-            // SMA INVERTERS
-          </p>
-          <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-foreground text-balance">
-            Sunny Boy
-          </h2>
-          <p className="mt-4 text-foreground/80 leading-relaxed max-w-[65ch]">
-            SMA documents Sunny Boy monitoring in Sunny Portal and the SMA
-            Energy App. The Energy App is the phone view. Sunny Portal is the
-            web view. SMA says the Energy App uses your Sunny Portal login
-            details.
-          </p>
-          <ul className="mt-4 list-disc pl-5 space-y-2 text-foreground/80 leading-relaxed max-w-[65ch]">
-            <li>
-              Use the{" "}
-              <a
-                href={MONITORING_LINKS.smaEnergyApp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary font-medium hover:underline"
-              >
-                SMA Energy App
-              </a>{" "}
-              on a phone or tablet to see production and related energy figures.
-            </li>
-            <li>
-              Use{" "}
-              <a
-                href={MONITORING_LINKS.smaPortal}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary font-medium hover:underline"
-              >
-                Sunny Portal powered by ennexOS
-              </a>{" "}
-              in a browser for the fuller system view.
-            </li>
-            <li>
-              SMA America says you or your installer register the system in
-              Sunny Portal. If your system is not listed after you sign in,
-              contact Accutek Solar rather than creating a second account.
-            </li>
-          </ul>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <ExternalCta href={MONITORING_LINKS.smaEnergyApp} testId="link-sma-energy-app">
-              SMA Energy App
+          <BrandCard
+            id="solaredge"
+            kicker="// SOLAREDGE"
+            title="SolarEdge"
+            note="SolarEdge system owners use the SolarEdge monitoring portal on the web and the mySolarEdge app on a phone. SolarEdge says a new system owner should contact the installer to set up the account."
+          >
+            <ExternalCta href={MONITORING_LINKS.solarEdgePortal} testId="link-solaredge-portal">
+              Open SolarEdge portal
             </ExternalCta>
-            <SecondaryLink href={MONITORING_LINKS.smaEnergyAppIos} testId="link-sma-ios">
+            <SecondaryLink href={MONITORING_LINKS.solarEdgeApp} testId="link-solaredge-app">
+              mySolarEdge app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.solarEdgeIos} testId="link-solaredge-ios">
               iPhone app
             </SecondaryLink>
-            <SecondaryLink href={MONITORING_LINKS.smaEnergyAppAndroid} testId="link-sma-android">
+            <SecondaryLink href={MONITORING_LINKS.solarEdgeAndroid} testId="link-solaredge-android">
               Android app
             </SecondaryLink>
-          </div>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-[65ch]">
-            First-time access: SMA&apos;s manuals say you need an SMA ID and an
-            internet connection, then you sign in at Sunny Portal. If you have
-            never used an SMA service, SMA says you can create that ID while
-            registering, or start at{" "}
-            <a
-              href={MONITORING_LINKS.smaId}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary font-medium hover:underline"
-            >
-              account.sma.energy
-            </a>
-            . Older Sunny Portal Classic logins use the same credentials,
-            according to SMA. If a bookmark still opens{" "}
-            <a
-              href={MONITORING_LINKS.smaPortalClassic}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary font-medium hover:underline"
-            >
-              sunnyportal.com
-            </a>
-            , SMA says those login details still apply.
-          </p>
-        </section>
+          </BrandCard>
 
-        <section
-          id="emporia"
-          className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-8 shadow-ambient"
-          data-testid="section-emporia"
-        >
-          <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-3">
-            // ENERGY MONITORING
-          </p>
-          <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-foreground text-balance">
-            Emporia
-          </h2>
-          <p className="mt-4 text-foreground/80 leading-relaxed max-w-[65ch]">
-            Emporia customers use the Emporia app or the Emporia web portal to
-            see home energy data from Emporia devices such as a Vue monitor.
-            Emporia says the app is free, and that device setup happens in the
-            mobile app. Monitoring also works in the web portal.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <BrandCard
+            id="schneider"
+            kicker="// SCHNEIDER ELECTRIC"
+            title="Schneider Insight"
+            note="Schneider Electric solar and storage systems that use InsightHome or InsightFacility are monitored in InsightCloud on the web and the InsightMobile SE app. Schneider says the app and InsightCloud share the same login."
+          >
+            <ExternalCta href={MONITORING_LINKS.insightCloud} testId="link-insight-cloud">
+              Open InsightCloud
+            </ExternalCta>
+            <SecondaryLink href={MONITORING_LINKS.insightMobileInfo} testId="link-insight-app">
+              InsightMobile SE
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.insightMobileIos} testId="link-insight-ios">
+              iPhone app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.insightMobileAndroid} testId="link-insight-android">
+              Android app
+            </SecondaryLink>
+          </BrandCard>
+
+          <BrandCard
+            id="sol-ark"
+            kicker="// SOL-ARK"
+            title="Sol-Ark"
+            note="Sol-Ark system owners use the MySolArk web portal and the MySolArk V2 app. Sol-Ark says an active MySolArk account is required, and existing users can sign in with their current MySolArk credentials."
+          >
+            <ExternalCta href={MONITORING_LINKS.solArkPortal} testId="link-solark-portal">
+              Open MySolArk
+            </ExternalCta>
+            <SecondaryLink href={MONITORING_LINKS.solArkAppInfo} testId="link-solark-app">
+              MySolArk V2 app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.solArkIos} testId="link-solark-ios">
+              iPhone app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.solArkAndroid} testId="link-solark-android">
+              Android app
+            </SecondaryLink>
+          </BrandCard>
+
+          <BrandCard
+            id="pwrcell"
+            kicker="// GENERAC PWRCELL"
+            title="Generac PWRcell"
+            note="Generac PWRcell solar and battery owners use PWRview. Generac documents the PWRview app for system owners, and the PWRview web sign-in is at mypwrview.generac.com."
+          >
+            <ExternalCta href={MONITORING_LINKS.pwrViewWeb} testId="link-pwrview-web">
+              Open PWRview
+            </ExternalCta>
+            <SecondaryLink href={MONITORING_LINKS.pwrViewInfo} testId="link-pwrview-info">
+              PWRview overview
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.pwrViewIos} testId="link-pwrview-ios">
+              iPhone app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.pwrViewAndroid} testId="link-pwrview-android">
+              Android app
+            </SecondaryLink>
+          </BrandCard>
+
+          <BrandCard
+            id="emporia"
+            kicker="// EMPORIA"
+            title="Emporia"
+            note="Emporia customers use the Emporia app or the Emporia web portal to see home energy data from Emporia devices such as a Vue monitor. Emporia says device setup happens in the mobile app."
+          >
             <ExternalCta href={MONITORING_LINKS.emporiaWeb} testId="link-emporia-web">
               Open Emporia web portal
             </ExternalCta>
             <SecondaryLink href={MONITORING_LINKS.emporiaApp} testId="link-emporia-app">
               Emporia app page
             </SecondaryLink>
-          </div>
-          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <SecondaryLink href={MONITORING_LINKS.emporiaIos} testId="link-emporia-ios">
               iPhone app
             </SecondaryLink>
             <SecondaryLink href={MONITORING_LINKS.emporiaAndroid} testId="link-emporia-android">
               Android app
             </SecondaryLink>
-          </div>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-[65ch]">
-            Sign in with the Emporia account created for your devices. Accutek
-            Solar does not manage Emporia logins or passwords.
-          </p>
+          </BrandCard>
         </section>
 
-        <section
-          id="duke-energy"
-          className="scroll-mt-24 rounded-2xl border-2 border-secondary/40 bg-card p-5 md:p-8 shadow-ambient"
-          data-testid="section-duke-energy"
-        >
-          <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-secondary mb-3">
-            // ELECTRIC UTILITY ACCOUNT
-          </p>
-          <div className="flex items-start gap-3">
-            <div className="mt-1 hidden sm:grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-secondary/30 bg-secondary/10 text-secondary">
-              <Zap className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-foreground text-balance">
-                Duke Energy account
-              </h2>
-              <p className="mt-2 inline-flex rounded-md border border-secondary/30 bg-secondary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-secondary">
-                Utility bill and account, not solar monitoring
-              </p>
-            </div>
+        <section id="generators" className="scroll-mt-24 space-y-5">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-2">
+              // GENERATORS
+            </p>
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-foreground text-balance">
+              Generator monitoring
+            </h2>
+            <p className="mt-3 text-foreground/75 leading-relaxed max-w-[65ch]">
+              Standby generator status lives in the generator maker&apos;s own
+              app. Accutek installs Kohler and services Generac and Cummins.
+            </p>
           </div>
-          <p className="mt-4 text-foreground/80 leading-relaxed max-w-[65ch]">
-            Duke Energy is the electric utility for many Accutek customers in
-            Indiana. Use Duke Energy&apos;s own sign-in page for your bill,
-            payments, and utility usage history. That account is separate from
-            SMA or Emporia monitoring.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a
-              href={MONITORING_LINKS.dukeSignIn}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-secondary px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-secondary-foreground hover:opacity-95 transition focus-ring sm:w-auto"
-              data-testid="link-duke-signin"
-            >
-              Duke Energy sign in
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <SecondaryLink href={MONITORING_LINKS.dukeMyAccount} testId="link-duke-account">
-              Duke Energy My Account
+
+          <BrandCard
+            id="kohler"
+            kicker="// KOHLER"
+            title="Kohler Energy Management"
+            note="Kohler currently names its home standby generator monitoring app KOHLER Energy Management. Kohler says this app replaced OnCue, and that owners create a new account even if they used OnCue before."
+          >
+            <ExternalCta href={MONITORING_LINKS.kohlerAppInfo} testId="link-kohler-app">
+              Kohler app page
+            </ExternalCta>
+            <SecondaryLink href={MONITORING_LINKS.kohlerIos} testId="link-kohler-ios">
+              iPhone app
             </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.kohlerAndroid} testId="link-kohler-android">
+              Android app
+            </SecondaryLink>
+          </BrandCard>
+
+          <BrandCard
+            id="generac-generator"
+            kicker="// GENERAC"
+            title="Generac Mobile Link"
+            note="Generac home standby generator owners use Mobile Link. Generac says most models can also be monitored in the Mobile Link web app, and that Next Generation Series generators currently use the mobile app only."
+          >
+            <ExternalCta href={MONITORING_LINKS.mobileLinkWeb} testId="link-mobilelink-web">
+              Open Mobile Link
+            </ExternalCta>
+            <SecondaryLink href={MONITORING_LINKS.mobileLinkInfo} testId="link-mobilelink-info">
+              Mobile Link overview
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.mobileLinkIos} testId="link-mobilelink-ios">
+              iPhone app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.mobileLinkAndroid} testId="link-mobilelink-android">
+              Android app
+            </SecondaryLink>
+          </BrandCard>
+
+          <BrandCard
+            id="cummins"
+            kicker="// CUMMINS"
+            title="Cummins Connect Cloud"
+            note="Cummins names Connect Cloud as the remote monitoring app for its home standby generators. Use the official Cummins app page or the store listing for your phone."
+          >
+            <ExternalCta href={MONITORING_LINKS.cumminsAppInfo} testId="link-cummins-app">
+              Cummins app page
+            </ExternalCta>
+            <SecondaryLink href={MONITORING_LINKS.cumminsIos} testId="link-cummins-ios">
+              iPhone app
+            </SecondaryLink>
+            <SecondaryLink href={MONITORING_LINKS.cumminsAndroid} testId="link-cummins-android">
+              Android app
+            </SecondaryLink>
+          </BrandCard>
+        </section>
+
+        <section id="utility-accounts" className="scroll-mt-24 space-y-5">
+          <div className="rounded-2xl border-2 border-secondary/40 bg-card p-5 md:p-6">
+            <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-secondary mb-2">
+              // ELECTRIC UTILITY ACCOUNTS
+            </p>
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-foreground text-balance">
+              Utility bill and account
+            </h2>
+            <p className="mt-3 inline-flex rounded-md border border-secondary/30 bg-secondary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-secondary">
+              Not solar or generator monitoring
+            </p>
+            <p className="mt-4 text-foreground/80 leading-relaxed max-w-[65ch]">
+              These links open the electric utility named on the bill. They are
+              for bills, payments, and utility usage history. Accutek Solar does
+              not manage utility accounts or passwords.
+            </p>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-[65ch]">
-            Accutek Solar does not manage Duke Energy accounts or passwords.
-            Other utilities, including Ameren Illinois and rural co-ops, use
-            their own account sites.
-          </p>
+
+          <UtilityCard
+            id="duke-energy"
+            title="Duke Energy Indiana"
+            note="Duke Energy is the investor-owned utility for many Accutek customers in Indiana."
+            signInHref={MONITORING_LINKS.dukeSignIn}
+            signInLabel="Duke Energy sign in"
+            guideHref="/utilities/duke-energy-indiana/"
+            testId="link-duke-signin"
+          />
+          <UtilityCard
+            id="aes-indiana"
+            title="AES Indiana"
+            note="AES Indiana serves some properties in the wider Indiana area. Confirm the utility named on the bill."
+            signInHref={MONITORING_LINKS.aesSignIn}
+            signInLabel="AES Indiana sign in"
+            guideHref="/utilities/aes-indiana/"
+            testId="link-aes-signin"
+          />
+          <UtilityCard
+            id="ameren-illinois"
+            title="Ameren Illinois"
+            note="Ameren Illinois serves much of Accutek's east-central Illinois territory."
+            signInHref={MONITORING_LINKS.amerenSignIn}
+            signInLabel="Ameren sign in"
+            guideHref="/utilities/ameren-illinois/"
+            testId="link-ameren-signin"
+          />
+          <article
+            id="rural-coops"
+            className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
+            data-testid="card-rural-coops"
+          >
+            <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-secondary mb-2">
+              // UTILITY ACCOUNT
+            </p>
+            <h3 className="text-2xl font-heading font-extrabold text-foreground">
+              Rural electric cooperatives
+            </h3>
+            <p className="mt-3 text-foreground/80 leading-relaxed max-w-[65ch]">
+              This site covers rural electric cooperatives as a group. It does
+              not name individual co-ops. Use the cooperative printed on the
+              electric bill, then open that co-op&apos;s own account site.
+            </p>
+            <div className="mt-5">
+              <Link
+                href="/utilities/rural-electric-co-ops/"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-border px-5 py-3.5 text-sm font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition focus-ring sm:w-auto"
+                data-testid="link-coop-guide"
+              >
+                Co-op utility guide
+              </Link>
+            </div>
+          </article>
         </section>
 
         <section
@@ -363,8 +459,9 @@ export default function CustomerMonitoringPage() {
           <p className="mt-3 text-foreground/75 leading-relaxed max-w-[65ch]">
             If a portal will not load, a system is missing after you sign in, or
             you need service on equipment Accutek installed, call or write us.
-            We can help with the installation. We cannot sign in to SMA,
-            Emporia, or Duke Energy as you, and we do not keep those passwords.
+            We can help with the installation. We cannot sign in to a
+            manufacturer or utility account as you, and we do not keep those
+            passwords.
           </p>
           <ul className="mt-6 space-y-4">
             <li className="flex items-start gap-3">
@@ -394,13 +491,6 @@ export default function CustomerMonitoringPage() {
                 Clinton, IN 47842
               </span>
             </li>
-            <li className="flex items-start gap-3">
-              <Smartphone className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-              <span className="text-foreground/75 leading-relaxed">
-                Live production and usage numbers stay in the SMA, Emporia, or
-                Duke Energy app or portal you opened above.
-              </span>
-            </li>
           </ul>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
@@ -419,43 +509,57 @@ export default function CustomerMonitoringPage() {
             </Link>
           </div>
         </section>
-
-        <section className="space-y-3 border-t border-border pt-8" data-testid="section-sources">
-          <h2 className="text-xl font-heading font-extrabold text-foreground">Official sources</h2>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a href={MONITORING_LINKS.smaPortalInfo} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-words">
-                SMA America, Sunny Portal powered by ennexOS
-              </a>
-            </li>
-            <li>
-              <a href={MONITORING_LINKS.smaLoginManual} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-words">
-                SMA manual, log in to Sunny Portal as an existing user
-              </a>
-            </li>
-            <li>
-              <a href={MONITORING_LINKS.smaIdManual} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-words">
-                SMA manual, registering an SMA ID
-              </a>
-            </li>
-            <li>
-              <a href={MONITORING_LINKS.smaEnergyApp} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-words">
-                SMA America, SMA Energy App
-              </a>
-            </li>
-            <li>
-              <a href={MONITORING_LINKS.emporiaApp} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-words">
-                Emporia Energy, Emporia App
-              </a>
-            </li>
-            <li>
-              <a href={MONITORING_LINKS.dukeSignIn} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-words">
-                Duke Energy, Sign In to My Account
-              </a>
-            </li>
-          </ul>
-        </section>
       </div>
     </>
+  );
+}
+
+function UtilityCard({
+  id,
+  title,
+  note,
+  signInHref,
+  signInLabel,
+  guideHref,
+  testId,
+}: {
+  id: string;
+  title: string;
+  note: string;
+  signInHref: string;
+  signInLabel: string;
+  guideHref: string;
+  testId: string;
+}) {
+  return (
+    <article
+      id={id}
+      className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
+      data-testid={`card-${id}`}
+    >
+      <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-secondary mb-2">
+        // UTILITY ACCOUNT
+      </p>
+      <h3 className="text-2xl font-heading font-extrabold text-foreground">{title}</h3>
+      <p className="mt-3 text-foreground/80 leading-relaxed max-w-[65ch]">{note}</p>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          href={signInHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-secondary px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-secondary-foreground hover:opacity-95 transition focus-ring sm:w-auto"
+          data-testid={testId}
+        >
+          {signInLabel}
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+        <Link
+          href={guideHref}
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-md border border-border px-5 py-3.5 text-sm font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition focus-ring sm:w-auto"
+        >
+          Utility guide
+        </Link>
+      </div>
+    </article>
   );
 }
