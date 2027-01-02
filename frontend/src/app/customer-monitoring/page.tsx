@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import Reveal from "@/components/Reveal";
 import { MONITORING_LINKS } from "@/lib/monitoring-links";
 
 const PAGE_PATH = "/customer-monitoring/";
@@ -41,7 +42,7 @@ function ExternalCta({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground hover:shadow-green-glow transition focus-ring sm:w-auto"
+      className="interactive-lift inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground hover:shadow-green-glow focus-ring sm:w-auto"
       data-testid={testId}
     >
       {children}
@@ -64,7 +65,7 @@ function SecondaryLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-border bg-card px-5 py-3.5 text-sm font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition focus-ring sm:w-auto"
+      className="interactive-lift inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-border bg-card px-5 py-3.5 text-sm font-bold uppercase tracking-wider hover:border-primary hover:text-primary focus-ring sm:w-auto"
       data-testid={testId}
     >
       {children}
@@ -89,7 +90,7 @@ function BrandCard({
   return (
     <article
       id={id}
-      className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
+      className="interactive-lift scroll-mt-28 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
       data-testid={`card-${id}`}
     >
       <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-2">{kicker}</p>
@@ -105,7 +106,7 @@ export default function CustomerMonitoringPage() {
     <>
       <section className="relative overflow-hidden border-b border-border bg-card/30">
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-40 pointer-events-none" />
-        <div className="relative container mx-auto container-px py-12 md:py-20 max-w-4xl">
+        <Reveal className="relative container mx-auto container-px py-12 md:py-20 max-w-4xl">
           <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-3">
             // CUSTOMERS
           </p>
@@ -122,7 +123,7 @@ export default function CustomerMonitoringPage() {
             on this site. Accutek Solar does not manage those portal accounts or
             passwords.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <div className="container mx-auto container-px py-8 md:py-10 max-w-4xl">
@@ -131,7 +132,7 @@ export default function CustomerMonitoringPage() {
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-border bg-card px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition focus-ring"
+              className="interactive-lift inline-flex min-h-12 items-center justify-center rounded-md border border-border bg-card px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary focus-ring"
             >
               {item.label}
             </a>
@@ -140,7 +141,7 @@ export default function CustomerMonitoringPage() {
       </div>
 
       <div className="container mx-auto container-px pb-28 md:pb-20 max-w-4xl space-y-12">
-        <section id="solar-battery" className="scroll-mt-24 space-y-5">
+        <section id="solar-battery" className="scroll-mt-28 space-y-5">
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-2">
               // SOLAR AND BATTERY
@@ -306,7 +307,7 @@ export default function CustomerMonitoringPage() {
           </BrandCard>
         </section>
 
-        <section id="generators" className="scroll-mt-24 space-y-5">
+        <section id="generators" className="scroll-mt-28 space-y-5">
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-2">
               // GENERATORS
@@ -375,7 +376,7 @@ export default function CustomerMonitoringPage() {
           </BrandCard>
         </section>
 
-        <section id="utility-accounts" className="scroll-mt-24 space-y-5">
+        <section id="utility-accounts" className="scroll-mt-28 space-y-5">
           <div className="rounded-2xl border-2 border-secondary/40 bg-card p-5 md:p-6">
             <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-secondary mb-2">
               // ELECTRIC UTILITY ACCOUNTS
@@ -422,7 +423,7 @@ export default function CustomerMonitoringPage() {
           />
           <article
             id="rural-coops"
-            className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
+            className="scroll-mt-28 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
             data-testid="card-rural-coops"
           >
             <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-secondary mb-2">
@@ -450,7 +451,7 @@ export default function CustomerMonitoringPage() {
 
         <section
           id="need-help"
-          className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-ambient"
+          className="scroll-mt-28 rounded-2xl border border-border bg-card p-6 md:p-8 shadow-ambient"
           data-testid="section-need-help"
         >
           <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-foreground">
@@ -495,7 +496,7 @@ export default function CustomerMonitoringPage() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/contact/"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground hover:shadow-green-glow transition focus-ring sm:w-auto"
+              className="interactive-lift inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground hover:shadow-green-glow focus-ring sm:w-auto"
               data-testid="help-contact"
             >
               Contact Accutek <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -534,7 +535,7 @@ function UtilityCard({
   return (
     <article
       id={id}
-      className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
+      className="scroll-mt-28 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-ambient"
       data-testid={`card-${id}`}
     >
       <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-secondary mb-2">

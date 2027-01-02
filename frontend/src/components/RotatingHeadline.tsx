@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 /**
  * Rotating hero headline.
@@ -41,25 +41,30 @@ const HEADLINE_CLASS =
 const HIGHLIGHT = new Set(["indiana", "illinois", "solar", "solar:"]);
 
 function renderWords(text: string) {
-  return text.split(" ").map((word, i) => (
-    <span key={i} className="inline-block mr-[0.25em]">
+  const words = text.split(" ");
+  return words.map((word, i) => (
+    <span key={`${word}-${i}`}>
       {HIGHLIGHT.has(word.toLowerCase()) ? <span className="text-primary italic">{word}</span> : word}
+      {i < words.length - 1 ? " " : null}
     </span>
   ));
 }
 
 export default function RotatingHeadline() {
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    // Randomize first headline on client mount
     setIndex(Math.floor(Math.random() * HEADLINES.length));
+  }, []);
 
+  useEffect(() => {
+    if (reduceMotion) return;
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % HEADLINES.length);
-    }, 5500); // cycle every 5.5s
+    }, 5500);
     return () => clearInterval(interval);
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div className="relative grid items-start" data-testid="hero-headline-wrap">
@@ -69,20 +74,26 @@ export default function RotatingHeadline() {
           {renderWords(text)}
         </div>
       ))}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.h2
-          key={index}
-          initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className={HEADLINE_CLASS}
-          aria-live="polite"
-          data-testid="hero-headline"
-        >
+      {reduceMotion ? (
+        <h1 className={HEADLINE_CLASS} data-testid="hero-headline">
           {renderWords(HEADLINES[index])}
-        </motion.h2>
-      </AnimatePresence>
+        </h1>
+      ) : (
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.h1
+            key={index}
+            initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className={HEADLINE_CLASS}
+            aria-live="polite"
+            data-testid="hero-headline"
+          >
+            {renderWords(HEADLINES[index])}
+          </motion.h1>
+        </AnimatePresence>
+      )}
     </div>
   );
 }
