@@ -13,6 +13,7 @@ import ManufacturersStrip from "@/components/ManufacturersStrip";
 import UtilityCostProjection from "@/components/UtilityCostProjection";
 import HalloweenPumpkinHuntSection, { PumpkinCollectible } from "@/components/HalloweenPumpkinHunt";
 import BlogTeaser from "@/components/BlogTeaser";
+import Reveal from "@/components/Reveal";
 import { HCP_BOOK_URL } from "@/lib/utils";
 import { SERVICES_DATA } from "@/lib/services-data";
 
@@ -40,26 +41,30 @@ export default function HomePage() {
       {ACTIVE_HOME_HERO === "darkness-to-light" ? <DarknessToLightHero /> : <OriginalHomeHero />}
 
       {/* Utility Cost Escalation — dark "what doing nothing costs" module */}
-      <UtilityCostProjection />
+      <Reveal>
+        <UtilityCostProjection />
+      </Reveal>
 
       {/* Counters */}
       <section className="py-16 md:py-24 border-b border-border bg-card/50" data-testid="counters-section">
         <div className="container mx-auto container-px">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
-            {[
-              { label: "Homes & sites powered", value: 1400, suffix: "+" },
-              { label: "Customer savings", value: 25, prefix: "$", suffix: "M+" },
-              { label: "Satisfaction", value: 98, suffix: "%" },
-              { label: "Years experience", value: 32, suffix: "" },
-            ].map((s, i) => (
-              <div key={i} className="text-center md:text-left p-4 md:p-6 border-l-2 border-primary/50" data-testid={`counter-${i}`}>
-                <div className="font-heading text-4xl md:text-6xl font-black text-primary leading-none">
-                  <CountUp to={s.value} prefix={s.prefix || ""} suffix={s.suffix || ""} />
+          <Reveal>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
+              {[
+                { label: "Homes & sites powered", value: 1400, suffix: "+" },
+                { label: "Customer savings", value: 25, prefix: "$", suffix: "M+" },
+                { label: "Satisfaction", value: 98, suffix: "%" },
+                { label: "Years experience", value: 32, suffix: "" },
+              ].map((s, i) => (
+                <div key={i} className="text-center md:text-left p-4 md:p-6 border-l-2 border-primary/50" data-testid={`counter-${i}`}>
+                  <div className="font-heading text-4xl md:text-6xl font-black text-primary leading-none">
+                    <CountUp to={s.value} prefix={s.prefix || ""} suffix={s.suffix || ""} />
+                  </div>
+                  <div className="mt-3 text-xs uppercase tracking-[0.14em] font-mono text-muted-foreground">{s.label}</div>
                 </div>
-                <div className="mt-3 text-xs uppercase tracking-[0.14em] font-mono text-muted-foreground">{s.label}</div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -67,7 +72,7 @@ export default function HomePage() {
       <section className="py-20 md:py-28 relative" data-testid="roof-ground-section">
         <div className="container mx-auto container-px">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <div className="mb-3 flex items-center justify-end empty:hidden">
                 <PumpkinCollectible pumpkinId="solar" size="sm" />
               </div>
@@ -90,21 +95,23 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/quote" className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-6 py-3 text-sm font-bold uppercase tracking-wider hover:shadow-green-glow transition focus-ring" data-testid="ground-cta">
+              <Link href="/quote" className="interactive-lift mt-8 inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-6 py-3 text-sm font-bold uppercase tracking-wider hover:shadow-green-glow focus-ring" data-testid="ground-cta">
                 Tell us about your site <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4" data-testid="roof-ground-gallery">
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-border shadow-ambient">
-                <Image src={HERO_IMG} alt="Ground-mount solar array" fill className="object-cover" sizes="(max-width: 640px) 100vw, 35vw" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background border border-border text-xs uppercase tracking-[0.12em] font-mono text-primary">GROUND MOUNT</div>
+            <Reveal className="lg:col-span-7" delay={0.08}>
+              <div className="grid sm:grid-cols-2 gap-4" data-testid="roof-ground-gallery">
+                <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-border shadow-ambient">
+                  <Image src={HERO_IMG} alt="Ground-mount solar array" fill className="object-cover" sizes="(max-width: 640px) 100vw, 35vw" />
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background border border-border text-xs uppercase tracking-[0.12em] font-mono text-primary">GROUND MOUNT</div>
+                </div>
+                <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-border shadow-ambient sm:mt-12">
+                  <Image src={ROOF_IMG} alt="Rooftop solar install" fill className="object-cover" sizes="(max-width: 640px) 100vw, 35vw" />
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background border border-border text-xs uppercase tracking-[0.12em] font-mono text-primary">ROOF MOUNT</div>
+                </div>
               </div>
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-border shadow-ambient sm:mt-12">
-                <Image src={ROOF_IMG} alt="Rooftop solar install" fill className="object-cover" sizes="(max-width: 640px) 100vw, 35vw" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background border border-border text-xs uppercase tracking-[0.12em] font-mono text-primary">ROOF MOUNT</div>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -112,97 +119,112 @@ export default function HomePage() {
       {/* Services Bento */}
       <section className="py-20 md:py-28 bg-card/40 border-y border-border relative" data-testid="services-section">
         <div className="container mx-auto container-px">
-          <div className="grid md:grid-cols-12 gap-6 md:gap-8 items-end mb-12">
-            <div className="md:col-span-7">
-              <div className="mb-3 flex items-center justify-end empty:hidden">
-                <PumpkinCollectible pumpkinId="frankenstein" size="sm" />
+          <Reveal>
+            <div className="grid md:grid-cols-12 gap-6 md:gap-8 items-end mb-12">
+              <div className="md:col-span-7">
+                <div className="mb-3 flex items-center justify-end empty:hidden">
+                  <PumpkinCollectible pumpkinId="frankenstein" size="sm" />
+                </div>
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-balance">From a single panel to a fully off-grid farm.</h2>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-balance">From a single panel to a fully off-grid farm.</h2>
+              <div className="md:col-span-5 md:text-right">
+                <p className="text-pretty text-foreground/80 text-lg leading-relaxed">Every install includes a free site assessment, custom design, and lifetime support from the team that built it.</p>
+              </div>
             </div>
-            <div className="md:col-span-5 md:text-right">
-              <p className="text-pretty text-foreground/80 text-lg leading-relaxed">Every install includes a free site assessment, custom design, and lifetime support from the team that built it.</p>
-            </div>
-          </div>
+          </Reveal>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {SERVICES_DATA.map((s, i) => {
               const IconComp = ICON_MAP[s.iconName] || Zap;
               return (
-                <Link
-                  key={s.slug}
-                  href={`/services/${s.slug}`}
-                  className="group bg-card rounded-xl p-7 border border-border hover:border-primary hover:shadow-green-glow transition focus-ring flex flex-col justify-between"
-                  data-testid={`service-card-${i}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary grid place-items-center group-hover:bg-primary group-hover:text-primary-foreground transition">
-                        <IconComp className="w-6 h-6" strokeWidth={2} />
+                <Reveal key={s.slug} delay={Math.min(i * 0.04, 0.16)}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="interactive-lift group bg-card rounded-xl p-7 border border-border hover:border-primary hover:shadow-green-glow focus-ring flex flex-col justify-between h-full"
+                    data-testid={`service-card-${i}`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary grid place-items-center group-hover:bg-primary group-hover:text-primary-foreground transition">
+                          <IconComp className="w-6 h-6" strokeWidth={2} />
+                        </div>
+                        {s.badge && (
+                          <span className="text-xs uppercase tracking-wide font-mono px-2 py-1 rounded bg-muted text-muted-foreground border border-border group-hover:border-primary/40 group-hover:text-primary transition-colors">
+                            {s.badge}
+                          </span>
+                        )}
                       </div>
-                      {s.badge && (
-                        <span className="text-xs uppercase tracking-wide font-mono px-2 py-1 rounded bg-muted text-muted-foreground border border-border group-hover:border-primary/40 group-hover:text-primary transition-colors">
-                          {s.badge}
-                        </span>
-                      )}
+                      <div className="font-heading text-xl font-bold group-hover:text-primary transition-colors">{s.title}</div>
+                      <p className="mt-2 text-pretty text-foreground/80 text-sm leading-relaxed">{s.shortDesc}</p>
                     </div>
-                    <div className="font-heading text-xl font-bold group-hover:text-primary transition-colors">{s.title}</div>
-                    <p className="mt-2 text-pretty text-foreground/80 text-sm leading-relaxed">{s.shortDesc}</p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-bold text-primary">
-                    <span>Learn more &amp; photo gallery</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
+                    <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-bold text-primary">
+                      <span>Learn more &amp; photo gallery</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
 
-          <div className="mt-12 relative rounded-xl overflow-hidden border border-border shadow-ambient-lg" data-testid="services-cta-banner">
-            <Image src={TECH_IMG} alt="Accutek technician installing solar panels" width={1400} height={600} className="object-cover w-full h-[280px] md:h-[360px]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/10" />
-            <div className="absolute inset-0 grid md:grid-cols-2 items-center container-px">
-              <div className="py-10">
-                <div className="text-xs uppercase tracking-[0.16em] font-mono text-primary mb-3">// FREE | NO PRESSURE</div>
-                <h3 className="font-heading text-3xl md:text-4xl font-extrabold text-balance">Tell us about your site - we'll tell you what's possible.</h3>
-                <p className="mt-3 max-w-[65ch] text-pretty text-foreground/80">Six quick questions, a real 25-year estimate, and a free site visit on the calendar.</p>
-                <div className="mt-6"><HCPBookOnline variant="primary" /></div>
+          <Reveal className="mt-12" delay={0.06}>
+            <div className="relative rounded-xl overflow-hidden border border-border shadow-ambient-lg" data-testid="services-cta-banner">
+              <Image src={TECH_IMG} alt="Accutek technician installing solar panels" width={1400} height={600} className="object-cover w-full h-[280px] md:h-[360px]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/10" />
+              <div className="absolute inset-0 grid md:grid-cols-2 items-center container-px">
+                <div className="py-10">
+                  <div className="text-xs uppercase tracking-[0.16em] font-mono text-primary mb-3">// FREE | NO PRESSURE</div>
+                  <h3 className="font-heading text-3xl md:text-4xl font-extrabold text-balance">Tell us about your site - we&apos;ll tell you what&apos;s possible.</h3>
+                  <p className="mt-3 max-w-[65ch] text-pretty text-foreground/80">Six quick questions, a real 25-year estimate, and a free site visit on the calendar.</p>
+                  <div className="mt-6"><HCPBookOnline variant="primary" /></div>
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <ManufacturersStrip />
-      <ServiceAreaTeaser />
-      <HCPReviews />
-      <FAQ />
+      <Reveal>
+        <ManufacturersStrip />
+      </Reveal>
+      <Reveal>
+        <ServiceAreaTeaser />
+      </Reveal>
+      <Reveal>
+        <HCPReviews />
+      </Reveal>
+      <Reveal>
+        <FAQ />
+      </Reveal>
 
       {/* Halloween Pumpkin Hunt Section (active when Halloween theme is enabled) */}
       <HalloweenPumpkinHuntSection />
 
-      <BlogTeaser />
+      <Reveal>
+        <BlogTeaser />
+      </Reveal>
 
       {/* Final CTA */}
       <section className="py-20 md:py-28 relative overflow-hidden" data-testid="final-cta-section">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-background" />
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-40" />
-        <div className="relative container mx-auto container-px text-center max-w-3xl">
+        <Reveal className="relative container mx-auto container-px text-center max-w-3xl">
           <h2 className="text-4xl md:text-6xl font-heading font-black text-balance">
             Ready to make your meter <span className="text-primary">spin backwards?</span>
           </h2>
           <p className="mt-5 text-pretty text-foreground/80 text-lg">Free estimate, custom design, roof or ground - your call.</p>
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
-            <Link href="/quote" className="inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-7 py-4 font-bold uppercase tracking-wider text-sm hover:shadow-green-glow transition focus-ring" data-testid="final-cta-quote">
+            <Link href="/quote" className="interactive-lift inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-7 py-4 font-bold uppercase tracking-wider text-sm hover:shadow-green-glow focus-ring" data-testid="final-cta-quote">
               Get free estimate <ArrowRight className="w-4 h-4" />
             </Link>
-            <a href={HCP_BOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-border bg-card text-foreground px-7 py-4 font-bold uppercase tracking-wider text-sm hover:border-primary transition focus-ring" data-testid="final-cta-book">
+            <a href={HCP_BOOK_URL} target="_blank" rel="noopener noreferrer" className="interactive-lift inline-flex items-center gap-2 rounded-md border border-border bg-card text-foreground px-7 py-4 font-bold uppercase tracking-wider text-sm hover:border-primary focus-ring" data-testid="final-cta-book">
               Book Online
             </a>
-            <a href="tel:+18128787343" className="inline-flex items-center gap-2 rounded-md border border-border bg-card text-foreground px-7 py-4 font-bold focus-ring hover:border-primary transition" data-testid="final-cta-call">
+            <a href="tel:+18128787343" className="interactive-lift inline-flex items-center gap-2 rounded-md border border-border bg-card text-foreground px-7 py-4 font-bold focus-ring hover:border-primary" data-testid="final-cta-call">
               <ShieldCheck className="w-4 h-4 text-primary" /> (812) 878-7343
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

@@ -21,7 +21,7 @@ export default function BrandCard({
 }) {
   const serviceOnly = brand.label === "Service Only";
   const className =
-    "group flex min-h-[12rem] flex-col items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary hover:shadow-green-glow transition focus-ring md:min-h-[14rem] md:p-6";
+    "interactive-lift group flex min-h-[12rem] flex-col items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 hover:border-primary hover:shadow-green-glow focus-ring md:min-h-[14rem] md:p-6";
   const body = (
     <>
       <div className="relative flex h-16 w-full items-center justify-center md:h-20">

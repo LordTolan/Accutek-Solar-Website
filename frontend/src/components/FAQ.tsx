@@ -117,9 +117,11 @@ export default function FAQ() {
                   <div className="font-heading text-lg md:text-xl font-bold pr-4">{it.q}</div>
                   <ChevronDown className={`shrink-0 w-5 h-5 mt-1 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </div>
-                {isOpen && (
-                  <p className="mt-3 max-w-[50ch] text-pretty text-base leading-relaxed text-foreground/80">{it.a}</p>
-                )}
+                <div className="faq-answer" data-open={isOpen ? "true" : "false"}>
+                  <div>
+                    <p className="mt-3 max-w-[50ch] text-pretty text-base leading-relaxed text-foreground/80">{it.a}</p>
+                  </div>
+                </div>
               </button>
             );
           })}
@@ -140,14 +142,14 @@ export default function FAQ() {
             <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0 w-full sm:w-auto">
               <a
                 href="tel:+18128787343"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground px-5 py-3 text-xs font-bold uppercase tracking-wider hover:shadow-green-glow transition focus-ring w-full sm:w-auto"
+                className="interactive-lift inline-flex items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground px-5 py-3 text-xs font-bold uppercase tracking-wider hover:shadow-green-glow focus-ring w-full sm:w-auto"
                 data-testid="faq-chat-with-seth"
               >
                 <Phone className="w-3.5 h-3.5" /> Chat with Seth
               </a>
               <Link
                 href="/quote"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card text-foreground px-5 py-3 text-xs font-bold uppercase tracking-wider hover:border-primary transition focus-ring w-full sm:w-auto"
+                className="interactive-lift inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card text-foreground px-5 py-3 text-xs font-bold uppercase tracking-wider hover:border-primary focus-ring w-full sm:w-auto"
                 data-testid="faq-get-quote"
               >
                 Get a Quote <ArrowRight className="w-3.5 h-3.5" />

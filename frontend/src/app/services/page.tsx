@@ -17,6 +17,7 @@ import {
   Phone
 } from "lucide-react";
 import ManufacturersStrip from "@/components/ManufacturersStrip";
+import Reveal from "@/components/Reveal";
 import { SERVICES_DATA } from "@/lib/services-data";
 import { HCP_BOOK_URL } from "@/lib/utils";
 
@@ -52,7 +53,7 @@ export default function ServicesPage() {
       <section className="relative overflow-hidden border-b border-border bg-card/30" data-testid="services-page">
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-40 pointer-events-none" />
         <div className="relative container mx-auto container-px py-16 md:py-24 max-w-6xl">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <div className="text-[10px] uppercase tracking-[0.22em] font-mono text-primary mb-3">// WHAT WE INSTALL &amp; SERVICE</div>
             <h1 className="text-4xl md:text-6xl font-heading font-black text-balance leading-[1.05]">
               From a single panel to a fully off-grid farm.
@@ -63,7 +64,7 @@ export default function ServicesPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-7 py-3.5 font-bold uppercase tracking-wider text-xs hover:shadow-green-glow transition focus-ring"
+                className="interactive-lift inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-7 py-3.5 font-bold uppercase tracking-wider text-xs hover:shadow-green-glow focus-ring"
                 data-testid="services-hero-cta"
               >
                 Get Free Estimate <ArrowRight className="w-4 h-4" />
@@ -72,13 +73,13 @@ export default function ServicesPage() {
                 href={HCP_BOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-card text-foreground px-7 py-3.5 font-bold uppercase tracking-wider text-xs hover:border-primary transition focus-ring"
+                className="interactive-lift inline-flex items-center gap-2 rounded-md border border-border bg-card text-foreground px-7 py-3.5 font-bold uppercase tracking-wider text-xs hover:border-primary focus-ring"
                 data-testid="services-hero-book"
               >
                 <CalendarClock className="w-4 h-4" /> Book Online
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -106,7 +107,7 @@ export default function ServicesPage() {
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
-                  className="group bg-card rounded-xl p-7 border border-border hover:border-primary hover:shadow-green-glow transition focus-ring flex flex-col justify-between"
+                  className="interactive-lift group bg-card rounded-xl p-7 border border-border hover:border-primary hover:shadow-green-glow focus-ring flex flex-col justify-between"
                   data-testid={`service-card-${i}`}
                 >
                   <div>
