@@ -24,8 +24,8 @@ export default function Reveal({
   children,
   className,
   delay = 0,
-  y = 14,
-  amount = 0.18,
+  y = 18,
+  amount = 0.28,
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
 
@@ -36,10 +36,11 @@ export default function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0.01, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT }}
+      viewport={{ once: true, amount }}
+      transition={{ duration: 0.65, delay, ease: EASE_OUT }}
+      style={{ willChange: "opacity, transform" }}
     >
       {children}
     </motion.div>
