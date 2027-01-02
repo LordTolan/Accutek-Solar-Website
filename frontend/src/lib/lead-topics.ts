@@ -35,6 +35,12 @@ export const LEAD_TOPICS = {
     summary:
       "Ask Accutek to follow up when USDA posts a new REAP grant window. This uses the same quote form.",
   },
+  "after-tax-credit": {
+    id: "after-tax-credit",
+    cta: "Request a Solar Quote",
+    summary:
+      "Ask about solar for a home in Indiana or Illinois now that the federal homeowner credit is unavailable for new systems.",
+  },
 } as const;
 
 export type LeadTopicId = keyof typeof LEAD_TOPICS;
